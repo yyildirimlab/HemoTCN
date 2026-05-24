@@ -5,7 +5,7 @@
 HemoTCN removes hemodynamic contamination from blue-channel (470 nm) dF/F signals in cortical widefield one-photon calcium imaging. A pretrained Temporal Convolutional Network learns the mapping from raw blue to hemodynamically corrected signal across a multi-lab training set, so you can apply correction to new sessions without simultaneous violet (405 nm) acquisition.
 
 > **Paper:** *(citation forthcoming)*
-> **Maintained by:** Tenesha Connor — Connor Lab
+> **Maintained by:** Tenesha Connor — Yildirim Lab
 
 ---
 
