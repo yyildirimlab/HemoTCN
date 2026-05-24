@@ -5,6 +5,7 @@
 HemoTCN removes hemodynamic contamination from blue-channel (470 nm) dF/F signals in cortical widefield one-photon calcium imaging. A pretrained Temporal Convolutional Network learns the mapping from raw blue to hemodynamically corrected signal across a multi-lab training set, so you can apply correction to new sessions without simultaneous violet (405 nm) acquisition.
 
 > **Paper:** *(citation forthcoming)*
+> **Dataset:** Kondo et al., *Sci Data* 2025. doi: [10.1038/s41597-025-05482-y](https://doi.org/10.1038/s41597-025-05482-y)
 > **Maintained by:** Tenesha Connor — Yildirim Lab
 
 ---
@@ -286,7 +287,7 @@ Output [B, T]  ← predicted hemodynamically corrected dF/F
 
 HemoTCN-Base was trained on dual-wavelength widefield sessions from two labs:
 - **Connor Lab** — local GCaMP recordings (connort2_lab)
-- **Kondo / Bhaskaran Lab** — public BraiDyn dataset via [DANDI](https://dandiarchive.org/) (kondo_2025_braidyn)
+- **Kondo / Bhaskaran Lab** — public BraiDyn dataset via [DANDI](https://dandiarchive.org/) (kondo_2025_braidyn): Kondo M, Sehara K, Harukuni R, Aoki R, Sugimoto S, Tanaka YR, Matsuzaki M, Nakae K. Multimodal dataset linking wide-field calcium imaging to behavior changes in operant lever-pull task in mice. *Sci Data.* 2025 Jul 29;12(1):1264. doi: [10.1038/s41597-025-05482-y](https://doi.org/10.1038/s41597-025-05482-y). PMID: 40730544.
 
 All sessions resampled to 20 Hz. Ground-truth corrected signals derived by linear regression of the 405 nm isosbestic channel onto the 470 nm blue channel.
 
