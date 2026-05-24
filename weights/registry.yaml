@@ -1,0 +1,148 @@
+# HemoTCN model registry
+# ========================
+# Add entries here as new models are trained.
+# The 'weights_file' path is relative to the weights/ directory.
+# Download URLs point to where the .pt files are hosted (GitHub release, Zenodo, etc.)
+# -- fill these in before publishing.
+
+models:
+
+  HemoTCN-Base:
+    description: >
+      General-purpose hemodynamic correction model. Trained on GCaMP6f,
+      GCaMP6s, and jGCaMP8m data from two labs (Connor lab local sessions +
+      Kondo 2025 BraiDyn DANDI dataset). 23 cortical regions, 3 hemisphere
+      sides. Best choice for most users.
+    weights_file: HemoTCN-Base.pt
+    download_url: null   # fill in after hosting
+    architecture:
+      embed_dim:        16
+      hidden_channels:  64
+      num_tcn_blocks:   5
+      kernel_size:      3
+      dropout:          0.10
+      use_indicator:    true
+      use_lab:          true
+      predict_residual: true
+    encoding:
+      regions:
+        - AUDp
+        - AUDs
+        - MOp
+        - MOs
+        - OB
+        - RSPagl
+        - RSPd
+        - RSPv
+        - SSp_bfd
+        - SSp_ll
+        - SSp_m
+        - SSp_n
+        - SSp_tr
+        - SSp_ul
+        - SSp_un
+        - SSs
+        - VISa
+        - VISal
+        - VISam
+        - VISl
+        - VISp
+        - VISpm
+        - VISrl
+      sides:
+        - bilateral    # index 0
+        - left         # index 1
+        - right        # index 2
+      indicators:
+        - GCaMP6f      # index 0
+        - GCaMP6s      # index 1
+        - jGCaMP8m     # index 2
+      labs:
+        - connort2_lab         # index 0  (Connor lab local)
+        - kondo_2025_braidyn   # index 1  (DANDI BraiDyn)
+    data_config:
+      target_fs_hz:        20.0
+      window_size:         256
+      stride:              128
+    training:
+      n_params:       129585
+      n_train:        263500
+      n_val:          41250
+      n_test:         52750
+      best_val_loss:  2.868e-05
+      best_epoch:     37
+      test_corr:      0.9713
+      test_mae:       0.00497
+
+  HemoTCN-Spectral:
+    description: >
+      Spectrally-aware variant fine-tuned from HemoTCN-Base with an
+      added log-band-power PSD loss (delta 0.01-4 Hz, theta 4-8 Hz,
+      lower alpha 8-9.9 Hz). Produces corrections that better recover
+      the true spectral shape of the neural signal. Recommended when
+      your downstream analysis involves PSD, band power, or the
+      fast-slow index (FSI). Slightly lower overall correlation than
+      HemoTCN-Base but more committed spectral correction.
+    weights_file: HemoTCN-Spectral.pt
+    download_url: null   # fill in after hosting
+    architecture:
+      embed_dim:        16
+      hidden_channels:  64
+      num_tcn_blocks:   5
+      kernel_size:      3
+      dropout:          0.10
+      use_indicator:    true
+      use_lab:          true
+      predict_residual: true
+    encoding:
+      regions:
+        - AUDp
+        - AUDs
+        - MOp
+        - MOs
+        - OB
+        - RSPagl
+        - RSPd
+        - RSPv
+        - SSp_bfd
+        - SSp_ll
+        - SSp_m
+        - SSp_n
+        - SSp_tr
+        - SSp_ul
+        - SSp_un
+        - SSs
+        - VISa
+        - VISal
+        - VISam
+        - VISl
+        - VISp
+        - VISpm
+        - VISrl
+      sides:
+        - bilateral
+        - left
+        - right
+      indicators:
+        - GCaMP6f
+        - GCaMP6s
+        - jGCaMP8m
+      labs:
+        - connort2_lab
+        - kondo_2025_braidyn
+    data_config:
+      target_fs_hz:        20.0
+      window_size:         256
+      stride:              128
+    training:
+      n_params:       129585
+      fine_tuned_from: HemoTCN-Base
+      fine_tune_epochs: 15
+      best_epoch:     15
+      test_corr:      0.9691
+      test_mae:       0.00534
+      psd_loss_weight: 1.0
+      psd_bands:
+        delta: [0.01, 4.0]
+        theta: [4.0,  8.0]
+        alpha: [8.0,  9.9]
