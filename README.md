@@ -60,7 +60,7 @@ HemoTCN ships with a point-and-click Streamlit interface. No coding required.
 
 ```bash
 # Clone the repo
-git clone https://github.com/teneshaconnor24/HemoTCN
+git clone https://github.com/yyildirimlab/HemoTCN
 cd hemotcn
 
 # Create and activate environment
@@ -79,7 +79,7 @@ pip install pynwb
 
 ### 2. Download pretrained weights
 
-Download weights from the [GitHub Releases page](https://github.com/teneshaconnor24/HemoTCN/releases) and place them in `hemotcn/weights/`:
+Download weights from the [GitHub Releases page](https://github.com/yyildirimlab/HemoTCN/releases) and place them in `hemotcn/weights/`:
 
 ```
 hemotcn/
@@ -249,7 +249,7 @@ sides:        [left, right, bilateral]
 | `HemoTCN-Base` | General purpose · all 3 indicators · 23 regions | 0.9713 | 0.00497 | Most use cases |
 | `HemoTCN-Spectral` | PSD-loss fine-tune of Base | 0.9691 | 0.00534 | Downstream spectral / FSI / band power analysis |
 
-Weights are hosted on the [Releases page](https://github.com/teneshaconnor24/HemoTCN/releases). The Model Library page will show "Not installed" with a download path if weights are missing.
+Weights are hosted on the [Releases page](https://github.com/yyildirimlab/HemoTCN/releases). The Model Library page will show "Not installed" with a download path if weights are missing.
 
 ---
 
