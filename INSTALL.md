@@ -31,7 +31,7 @@ Miniforge is a lightweight Python environment manager. If you already have Anaco
 
 Option A — with Git (recommended):
 ```bash
-git clone https://github.com/teneshaconnor24/HemoTCN
+git clone https://github.com/yyildirimlab/HemoTCN
 cd hemotcn
 ```
 
@@ -79,7 +79,7 @@ pip install pynwb
 
 ## Step 5 — Download pretrained weights
 
-1. Go to the [HemoTCN Releases page](https://github.com/teneshaconnor24/HemoTCN/releases)
+1. Go to the [HemoTCN Releases page](https://github.com/yyildirimlab/HemoTCN/releases)
 2. Download `HemoTCN-Base.pt` (and optionally `HemoTCN-Spectral.pt`)
 3. Place the downloaded `.pt` files into the `hemotcn/weights/` folder:
 
@@ -163,7 +163,7 @@ Or run the included PowerShell script (preserves your weights):
 
 ## Getting help
 
-If you run into an issue not covered here, please open a [GitHub Issue](https://github.com/teneshaconnor24/HemoTCN/issues) with:
+If you run into an issue not covered here, please open a [GitHub Issue](https://github.com/yyildirimlab/HemoTCN/issues) with:
 1. Your Windows version
 2. The full error message (copy-paste from the terminal)
 3. What file format you were trying to load
